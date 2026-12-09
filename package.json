@@ -1,0 +1,10 @@
+{
+  "name": "open-agent-terms",
+  "version": "0.1.0",
+  "description": "Machine-readable attribution, training consent, and direct licensing protocol for an open agentic web.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/validator.test.js"
+  }
+}

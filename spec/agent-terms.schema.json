@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-agent-terms.org/spec/v0.1/agent-terms.schema.json",
+  "title": "Open Agent Terms Policy",
+  "description": "Machine-readable attribution, consent, and direct micro-licensing terms for AI agents accessing independent web publications.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "publisher",
+    "policy",
+    "monetization",
+    "provenance",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "publisher": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["training", "retrieval", "attribution_required", "citation_format"],
+      "properties": {
+        "training": {
+          "type": "string",
+          "enum": ["disallow", "allow_with_license", "allow"]
+        },
+        "retrieval": {
+          "type": "string",
+          "enum": ["allow_with_attribution", "allow_paid", "disallow"]
+        },
+        "attribution_required": {
+          "type": "boolean"
+        },
+        "citation_format": {
+          "type": "string",
+          "enum": ["title_author_canonical_url", "author_url_only"]
+        }
+      }
+    },
+    "monetization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["none", "direct_tip", "pay_per_fetch"]
+        },
+        "payment_pointer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "rate_usd_per_1k": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR"]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin"],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "enum": ["human", "human_ai_assisted", "automated"]
+        },
+        "verification_note": {
+          "type": "string",
+          "maxLength": 280
+        }
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1",
+  "publisher": {
+    "name": "Rafail Vasilakis",
+    "url": "https://www.amazon.com/dp/B0HTNN7XMH",
+    "contact": "rafaelrv31732@gmail.com"
+  },
+  "policy": {
+    "training": "disallow",
+    "retrieval": "allow_with_attribution",
+    "attribution_required": true,
+    "citation_format": "title_author_canonical_url"
+  },
+  "monetization": {
+    "mode": "direct_tip",
+    "payment_pointer": "https://rafaelrv3.gumroad.com/l/junior-detective-free-sample",
+    "rate_usd_per_1k": 0,
+    "currency": "USD"
+  },
+  "provenance": {
+    "origin": "human_ai_assisted",
+    "verification_note": "40 logic mysteries formally verified with a deterministic CSP solver for unique single-solution playability."
+  },
+  "updated_at": "2026-12-09T00:00:00Z"
+}

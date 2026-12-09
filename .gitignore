@@ -1,0 +1,7 @@
+MOZILLA_2027_LOI_DRAFT.md
+qa_screenshots/
+scripts/check_loi_limits.py
+scripts/verify_app_e2e.py
+.hallmark/
+__pycache__/
+node_modules/

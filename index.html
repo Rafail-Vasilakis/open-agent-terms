@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none';"
+  />
+  <title>Open Agent Terms: Machine-Readable Attribution and Consent</title>
+  <meta
+    name="description"
+    content="An open standard and workbench for independent publishers to declare AI agent attribution, training consent, and direct licensing terms."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <span>Open Agent Terms</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#workbench">Workbench</a>
+        <a href="#spec">Protocol architecture</a>
+        <a href="spec/agent-terms.schema.json">JSON Schema</a>
+      </nav>
+      <a class="btn btn-primary" href="#workbench">Build a policy</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Fair terms for an agentic web.</h1>
+          <p class="hero-lede">
+            Publish attribution, training consent, and licensing rules any AI agent can verify.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#workbench">Create agent-terms.json</a>
+            <a class="btn" href="#spec">Read the specification</a>
+          </div>
+        </div>
+
+        <div class="surface-panel" aria-label="Canonical policy output preview">
+          <div class="panel-head">
+            <span class="panel-title">/.well-known/agent-terms.json</span>
+            <span class="measured" id="hero-digest-preview">SHA-256 computing</span>
+          </div>
+          <div class="hero-preview-body">
+            <pre class="code-block" id="hero-json-preview">{
+  "schema_version": "0.1",
+  "publisher": {
+    "name": "Rafail Vasilakis",
+    "url": "https://www.amazon.com/dp/B0HTNN7XMH"
+  },
+  "policy": {
+    "training": "disallow",
+    "retrieval": "allow_with_attribution",
+    "attribution_required": true
+  }
+}</pre>
+          </div>
+          <div class="panel-foot">
+            <span class="chip chip-ok" id="hero-status-chip">Valid schema v0.1</span>
+            <span class="measured">MIT licensed protocol</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench-section" id="workbench">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Protocol Workbench</h2>
+            <p class="section-sub">Generate, simulate, and security-audit a policy before deploying it.</p>
+          </div>
+
+          <div class="tablist" role="tablist" aria-label="Workbench modes">
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              id="tab-builder"
+              aria-selected="true"
+              aria-controls="panel-builder"
+            >
+              Policy builder
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              id="tab-simulator"
+              aria-selected="false"
+              aria-controls="panel-simulator"
+            >
+              Agent simulator
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              id="tab-audit"
+              aria-selected="false"
+              aria-controls="panel-audit"
+            >
+              Security validator
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Policy Builder -->
+        <div class="surface-panel tabpanel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder">
+          <div class="split-grid">
+            <div class="split-pane">
+              <form class="form-stack" id="builder-form" autocomplete="off">
+                <div class="field">
+                  <label for="f-name">Publisher name</label>
+                  <input class="input" id="f-name" type="text" maxlength="120" value="Rafail Vasilakis" />
+                </div>
+
+                <div class="field">
+                  <label for="f-url">Canonical HTTPS URL</label>
+                  <input class="input" id="f-url" type="url" maxlength="512" value="https://www.amazon.com/dp/B0HTNN7XMH" />
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-training">Model training policy</label>
+                    <select class="select" id="f-training">
+                      <option value="disallow" selected>disallow</option>
+                      <option value="allow_with_license">allow_with_license</option>
+                      <option value="allow">allow</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-retrieval">Live agent retrieval</label>
+                    <select class="select" id="f-retrieval">
+                      <option value="allow_with_attribution" selected>allow_with_attribution</option>
+                      <option value="allow_paid">allow_paid</option>
+                      <option value="disallow">disallow</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-monetization">Direct payment rail</label>
+                    <select class="select" id="f-monetization">
+                      <option value="direct_tip" selected>direct_tip</option>
+                      <option value="pay_per_fetch">pay_per_fetch</option>
+                      <option value="none">none</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="f-origin">Content provenance</label>
+                    <select class="select" id="f-origin">
+                      <option value="human">human</option>
+                      <option value="human_ai_assisted" selected>human_ai_assisted</option>
+                      <option value="automated">automated</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-pointer">Payment URL or pointer</label>
+                    <input
+                      class="input"
+                      id="f-pointer"
+                      type="text"
+                      maxlength="200"
+                      value="https://rafaelrv3.gumroad.com/l/junior-detective-free-sample"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="f-rate">Rate USD per 1,000 fetches</label>
+                    <input class="input" id="f-rate" type="number" min="0" max="1000" step="0.1" value="0" />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="f-note">Verification note</label>
+                  <input
+                    class="input"
+                    id="f-note"
+                    type="text"
+                    maxlength="280"
+                    value="40 logic mysteries formally verified with a deterministic CSP solver."
+                  />
+                </div>
+
+                <label class="checkbox-row" for="f-attr">
+                  <input id="f-attr" type="checkbox" checked />
+                  <span>Require verbatim source attribution and clickable canonical link</span>
+                </label>
+              </form>
+            </div>
+
+            <div class="split-pane-deep">
+              <div class="toolbar">
+                <span class="chip chip-ok" id="builder-valid-chip">Valid policy</span>
+                <div class="btn-group">
+                  <button type="button" class="btn" id="btn-copy-json">Copy JSON</button>
+                  <button type="button" class="btn btn-primary" id="btn-download-json">Download file</button>
+                </div>
+              </div>
+              <pre class="code-block" id="builder-json-out"></pre>
+              <div class="digest-row">
+                <span class="digest-label">Canonical SHA-256 integrity digest</span>
+                <code class="digest-value" id="builder-digest-out">Computing...</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Agent Compliance Simulator -->
+        <div class="surface-panel tabpanel" id="panel-simulator" role="tabpanel" aria-labelledby="tab-simulator" hidden>
+          <div class="split-grid">
+            <div class="split-pane">
+              <div class="form-stack">
+                <div class="field">
+                  <label for="sim-agent-type">Incoming AI agent role</label>
+                  <select class="select" id="sim-agent-type">
+                    <option value="search_answer" selected>Live search &amp; answer agent</option>
+                    <option value="model_training">Foundation model training crawler</option>
+                    <option value="paid_research">Deep research agent (automated fetch)</option>
+                  </select>
+                </div>
+
+                <label class="checkbox-row" for="sim-supports-attr">
+                  <input id="sim-supports-attr" type="checkbox" checked />
+                  <span>Agent passes through verbatim citation + canonical URL</span>
+                </label>
+
+                <label class="checkbox-row" for="sim-has-token">
+                  <input id="sim-has-token" type="checkbox" />
+                  <span>Agent includes valid X-Agent-License payment token</span>
+                </label>
+
+                <p>
+                  The simulator tests your active policy from Tab 1 and returns the exact HTTP verdict,
+                  response headers, and required attribution string.
+                </p>
+              </div>
+            </div>
+
+            <div class="split-pane-deep">
+              <div class="verdict-head">
+                <div>
+                  <div class="digest-label">Protocol verdict</div>
+                  <div class="verdict-status" id="sim-http-status">HTTP 200</div>
+                </div>
+                <span class="chip chip-ok" id="sim-decision-chip">Allow with attribution</span>
+              </div>
+
+              <div class="verdict-block">
+                <div class="verdict-label">Decision rationale</div>
+                <p id="sim-reason"></p>
+              </div>
+
+              <div class="verdict-block" id="sim-citation-wrap">
+                <div class="verdict-label">Required citation payload</div>
+                <pre class="code-block" id="sim-citation"></pre>
+              </div>
+
+              <div class="verdict-block">
+                <div class="verdict-label">Emitted response headers</div>
+                <table class="kv-table">
+                  <tbody id="sim-headers-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Security Audit & Paste Validator -->
+        <div class="surface-panel tabpanel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+          <div class="split-grid">
+            <div class="split-pane">
+              <div class="toolbar">
+                <span class="panel-title">Inspect untrusted policy JSON</span>
+                <div class="btn-group">
+                  <button type="button" class="btn" id="btn-fixture-valid">Load valid fixture</button>
+                  <button type="button" class="btn" id="btn-fixture-broken">Load schema error</button>
+                  <button type="button" class="btn" id="btn-fixture-attack">Load XSS + proto attack</button>
+                </div>
+              </div>
+              <textarea
+                class="textarea"
+                id="audit-input"
+                aria-label="Paste an agent-terms.json document to validate"
+              ></textarea>
+            </div>
+
+            <div class="split-pane-deep">
+              <div class="toolbar">
+                <span class="panel-title">Security &amp; schema diagnostics</span>
+                <span class="chip chip-ok" id="audit-status-chip">Passed</span>
+              </div>
+              <ul class="diagnostic-list" id="audit-results"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-section" id="spec">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Designed for open commons</h2>
+            <p class="section-sub">Three independent layers replace opaque scraping with verifiable creator consent.</p>
+          </div>
+        </div>
+
+        <div class="surface-panel">
+          <div class="three-up">
+            <div class="three-up-cell">
+              <h3>Zero middlemen</h3>
+              <p>Hosted directly at your domain well-known path using plain static JSON and direct payment pointers.</p>
+            </div>
+            <div class="three-up-cell">
+              <h3>Hardened parser</h3>
+              <p>Rejects non-HTTPS URLs, embedded credentials, prototype pollution keys, and oversized payloads.</p>
+            </div>
+            <div class="three-up-cell">
+              <h3>Deterministic attribution</h3>
+              <p>Pairs provenance metadata with SHA-256 digests so compliant agents cite original publishers cleanly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Open Agent Terms v0.1, Rafail Vasilakis</span>
+      <span>Open specification and reference validator under the MIT License</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

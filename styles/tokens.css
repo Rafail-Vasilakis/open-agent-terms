@@ -1,0 +1,59 @@
+/* Hallmark · theme: console · dealt: 1/3, seed open-agent-terms-protocol-dee5·25a5dcb5·2026-12-09·r0 · genre: modern-minimal · posture: restrained · shape: workbench · nav: edge-aligned wordmark + try action · footer: compact colophon · hero: split stage · signature: live agent-terms policy + simulator */
+/* critique: Graphite three-step Console surfaces with hairline 1px divisions, Host Grotesk 500 for human prose, Atkinson Hyperlegible Mono strictly for protocol payloads and digests, amber for creator controls and cool blue for machine telemetry. */
+
+:root {
+  scrollbar-color: var(--color-rule-2) var(--color-paper);
+  --color-paper: oklch(17% 0.008 250);
+  --color-paper-2: oklch(21% 0.009 250);
+  --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250);
+  --color-ink-2: oklch(84% 0.008 250);
+  --color-muted: oklch(72% 0.01 250);
+  --color-rule: oklch(31% 0.01 250);
+  --color-rule-2: oklch(42% 0.012 250);
+
+  --color-accent: oklch(82% 0.15 80);
+  --color-accent-hover: oklch(86% 0.14 80);
+  --color-accent-ink: oklch(18% 0.04 75);
+  --color-accent-soft: oklch(29% 0.05 80);
+  --color-focus: oklch(82% 0.15 80);
+
+  --color-cool: oklch(77% 0.12 245);
+  --color-cool-soft: oklch(28% 0.05 245);
+  --color-ok: oklch(76% 0.15 150);
+  --color-ok-soft: oklch(24.5% 0.03 150);
+  --color-bad: oklch(70% 0.17 25);
+  --color-bad-soft: oklch(24.5% 0.035 25);
+  --color-warn: oklch(80% 0.14 75);
+  --color-warn-soft: oklch(26% 0.04 75);
+
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-h2: clamp(1.65rem, 2.5vw, 2.25rem);
+  --text-h1: clamp(2.25rem, 4.2vw, 3.35rem);
+  --tracking-display: -0.03em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3.5rem;
+
+  --radius-card: 10px;
+  --radius-pill: 6px;
+  --radius-chip: 4px;
+  --rule-hair: 1px;
+  --container-max: 1120px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 150ms;
+  --dur-short: 200ms;
+}
